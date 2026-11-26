@@ -1452,7 +1452,11 @@ fun MainScreen(
                     isResolvingPickup || isResolvingDest -> "Resolving address..."
                     else -> null
                 }
-                AnimatedVisibility(
+                var lastMapStatusText by remember { mutableStateOf("") }
+                if (mapStatusText != null) {
+                    lastMapStatusText = mapStatusText
+                }
+                androidx.compose.animation.AnimatedVisibility(
                     visible = mapStatusText != null,
                     enter = fadeIn(tween(180)),
                     exit = fadeOut(tween(150)),
@@ -1477,7 +1481,7 @@ fun MainScreen(
                                 color = ByaheroDarkGreen
                             )
                             Text(
-                                text = mapStatusText ?: "",
+                                text = lastMapStatusText,
                                 fontFamily = PoppinsFontFamily,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.SemiBold,
